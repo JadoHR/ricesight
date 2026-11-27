@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>米粒慧眼 RiceSight</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RiceSight — AI grain-by-grain white-rice quality inspection, running in your browser.">
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#3fb950; --warn:#d29922; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 "Segoe UI", "Microsoft JhengHei", "PingFang TC", Arial, sans-serif; }
+  header { padding:18px 28px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:22px; }
+  header .sub { color:var(--muted); }
+  .lang { margin-left:auto; display:flex; gap:6px; align-self:center; }
+  .lang button { width:auto; margin:0; padding:5px 12px; font-size:13px; background:#21262d; color:var(--text); border:1px solid var(--line); }
+  .lang button.on { background:var(--accent); color:#04130a; border-color:var(--accent); }
+  main { display:grid; grid-template-columns:320px 1fr; gap:20px; padding:20px 28px; }
+  @media (max-width:900px){ main { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .card h2 { margin:0 0 10px; font-size:15px; color:var(--warn); }
+  label { display:block; color:var(--muted); font-size:13px; margin:12px 0 4px; }
+  select, input[type=file] { width:100%; background:#0d1117; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:8px; }
+  input[type=range] { width:100%; }
+  button { width:100%; margin-top:12px; padding:10px; border:0; border-radius:6px; background:var(--accent); color:#04130a; font-weight:700; font-size:15px; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .or { text-align:center; color:var(--muted); margin:14px 0 2px; font-size:13px; }
+  .stats { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 16px; min-width:120px; }
+  .stat b { display:block; font-size:24px; }
+  .stat span { color:var(--muted); font-size:12px; }
+  .imgs { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .imgs figure { margin:0; }
+  .imgs img, .imgs canvas { width:100%; border-radius:8px; border:1px solid var(--line); background:#000; display:block; }
+  .imgs figcaption { color:var(--muted); font-size:12px; margin-top:4px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:6px 10px; text-align:right; }
+  th { background:#1a3a1a; color:var(--accent); }
+  td:first-child, th:first-child { text-align:left; }
+  .sw { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:8px; vertical-align:-1px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .err { color:#ff7b72; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+  .badge.test { color:var(--accent); border-color:var(--accent); }
+  .badge.train, .badge.valid { color:var(--warn); border-color:var(--warn); }
+  a.dl { display:inline-block; margin-top:12px; margin-right:8px; padding:8px 14px; border-radius:6px; background:#1f6feb; color:#fff; text-decoration:none; font-weight:600; cursor:pointer; }
+  #results { display:none; }
+  .spinner { display:none; margin-top:10px; color:var(--muted); }
+  .bar { height:6px; background:#21262d; border-radius:3px; overflow:hidden; margin-top:6px; }
+  .bar i { display:block; height:100%; width:0; background:var(--accent); transition:width .2s; }
+  footer { padding:10px 28px 24px; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 data-t="title"></h1>
+  <span class="sub" data-t="sub"></span>
+  <div class="lang"><button id="lzh" title="中文">中文</button><button id="len" title="English">🌐 EN</button></div>
+</header>
+<main>
+  <section>
+    <div class="card">
+      <h2 data-t="modelT"></h2>
+      <div class="muted" id="mstatus"></div>
+      <div class="bar"><i id="mbar"></i></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2 data-t="c1"></h2>
+      <label for="sample" data-t="sampleLbl"></label>
+      <select id="sample"></select>
+      <div class="or" data-t="or"></div>
+      <label for="file" data-t="uploadLbl"></label>
+      <input type="file" id="file" accept="image/*">
+      <label for="conf"><span data-t="confLbl"></span> <b id="confv">0.25</b></label>
+      <input type="range" id="conf" min="0.05" max="0.8" step="0.05" value="0.25">
+      <button id="go" data-t="analyse" disabled></button>
+      <div class="spinner" id="spin"></div>
+      <div class="err" id="err"></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2 data-t="orderT"></h2>
+      <div class="muted" data-t="order" data-html="1"></div>
+    </div>
+  </section>
+
+  <section>
+    <div id="intro" class="card">
+      <h2 data-t="howT"></h2>
+      <div class="muted" data-t="how" data-html="1"></div>
+    </div>
+    <div id="results">
+      <div class="stats" id="stats"></div>
+      <div class="imgs">
+        <figure id="frontfig" style="display:none;grid-column:1 / span 2"><img id="front" alt="front-lit photo" style="max-height:340px;object-fit:contain"><figcaption data-t="capFront"></figcaption></figure>
+        <figure><img id="orig" alt="back-lit photo"><figcaption data-t="capBack"></figcaption></figure>
+        <figure><canvas id="over"></canvas><figcaption data-t="capOver"></figcaption></figure>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h2 id="tabtitle"></h2>
+        <table id="tab"></table>
+        <div class="muted" id="note" style="margin-top:8px"></div>
+        <a class="dl" id="dl" data-t="dl"></a><a class="dl" id="dlimg" data-t="dlimg" style="background:#30363d"></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer data-t="foot" data-html="1"></footer>
+
+<script src="lib/ort.min.js?v=4"></script>
+<script src="lib/opencv.js"></script>
+<script src="lib/exceljs.min.js"></script>
+<script src="pipeline.js?v=4"></script>
+<script src="excel.js?v=4"></script>
+<script src="ui.js?v=4"></script>
+</body>
+</html>

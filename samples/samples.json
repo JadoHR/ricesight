@@ -1,0 +1,174 @@
+[
+ {
+  "code": "S06",
+  "name_zh": "樣品六",
+  "split": "test",
+  "back": "samples/S06_back.jpg",
+  "front": "samples/S06_front.jpg",
+  "human": {
+   "n": 110,
+   "chalk": 3.89,
+   "classes": [
+    {
+     "cls": "Heat-damaged",
+     "n": 0,
+     "pct": 0.0
+    },
+    {
+     "cls": "Damaged",
+     "n": 5,
+     "pct": 4.18
+    },
+    {
+     "cls": "Odd-shaped",
+     "n": 2,
+     "pct": 1.87
+    },
+    {
+     "cls": "Broken",
+     "n": 4,
+     "pct": 1.65
+    },
+    {
+     "cls": "Chalky",
+     "n": 4,
+     "pct": 3.28
+    },
+    {
+     "cls": "Whole white rice",
+     "n": 95,
+     "pct": 89.02
+    }
+   ]
+  }
+ },
+ {
+  "code": "S09",
+  "name_zh": "樣品九",
+  "split": "test",
+  "back": "samples/S09_back.jpg",
+  "front": "samples/S09_front.jpg",
+  "human": {
+   "n": 154,
+   "chalk": 16.27,
+   "classes": [
+    {
+     "cls": "Heat-damaged",
+     "n": 0,
+     "pct": 0.0
+    },
+    {
+     "cls": "Damaged",
+     "n": 4,
+     "pct": 2.73
+    },
+    {
+     "cls": "Odd-shaped",
+     "n": 4,
+     "pct": 2.51
+    },
+    {
+     "cls": "Broken",
+     "n": 13,
+     "pct": 4.44
+    },
+    {
+     "cls": "Chalky",
+     "n": 18,
+     "pct": 10.81
+    },
+    {
+     "cls": "Whole white rice",
+     "n": 115,
+     "pct": 79.51
+    }
+   ]
+  }
+ },
+ {
+  "code": "S01",
+  "name_zh": "樣品一",
+  "split": "valid",
+  "back": "samples/S01_back.jpg",
+  "front": "samples/S01_front.jpg",
+  "human": {
+   "n": 123,
+   "chalk": 3.84,
+   "classes": [
+    {
+     "cls": "Heat-damaged",
+     "n": 0,
+     "pct": 0.0
+    },
+    {
+     "cls": "Damaged",
+     "n": 2,
+     "pct": 1.1
+    },
+    {
+     "cls": "Odd-shaped",
+     "n": 2,
+     "pct": 1.6
+    },
+    {
+     "cls": "Broken",
+     "n": 5,
+     "pct": 1.93
+    },
+    {
+     "cls": "Chalky",
+     "n": 2,
+     "pct": 1.39
+    },
+    {
+     "cls": "Whole white rice",
+     "n": 112,
+     "pct": 93.98
+    }
+   ]
+  }
+ },
+ {
+  "code": "S08",
+  "name_zh": "樣品八",
+  "split": "valid",
+  "back": "samples/S08_back.jpg",
+  "front": "samples/S08_front.jpg",
+  "human": {
+   "n": 102,
+   "chalk": 7.71,
+   "classes": [
+    {
+     "cls": "Heat-damaged",
+     "n": 0,
+     "pct": 0.0
+    },
+    {
+     "cls": "Damaged",
+     "n": 6,
+     "pct": 5.13
+    },
+    {
+     "cls": "Odd-shaped",
+     "n": 0,
+     "pct": 0.0
+    },
+    {
+     "cls": "Broken",
+     "n": 7,
+     "pct": 3.62
+    },
+    {
+     "cls": "Chalky",
+     "n": 3,
+     "pct": 2.31
+    },
+    {
+     "cls": "Whole white rice",
+     "n": 86,
+     "pct": 88.95
+    }
+   ]
+  }
+ }
+]
