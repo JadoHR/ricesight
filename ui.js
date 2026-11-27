@@ -52,7 +52,10 @@ const I18N = {
   },
 };
 
-let LANG = localStorage.getItem('ricesight_lang') || 'zh';
+// Link options: ?lang=en|zh  ?sample=S09  ?run=1 (start the analysis as soon as the AI is ready)
+const PARAMS = new URLSearchParams(location.search);
+let LANG = PARAMS.get('lang') || localStorage.getItem('ricesight_lang') || 'zh';
+if (!I18N[LANG]) LANG = 'zh';
 let SAMPLES = [], LAST = null, VIEW = null, MODEL = { state: 'download', p: 0, backend: '', err: '' };
 const $ = id => document.getElementById(id);
 const tr = k => I18N[LANG][k];
@@ -155,11 +158,15 @@ function download(blob, name) {
 }
 
 applyLang();
-fetch('samples/samples.json').then(r => r.json()).then(list => {
+const samplesReady = fetch('samples/samples.json').then(r => r.json()).then(list => {
   SAMPLES = list; fillSamples();
-  const t = list.find(s => s.split === 'test');
+  const want = PARAMS.get('sample'), t = list.find(s => s.code === want) || list.find(s => s.split === 'test');
   if (t) $('sample').value = t.code;
 });
 loadModel((state, p) => { MODEL.state = state; MODEL.p = p; showModel(); })
-  .then(b => { MODEL.state = 'ready'; MODEL.backend = b; showModel(); })
+  .then(async b => {
+    MODEL.state = 'ready'; MODEL.backend = b; showModel();
+    await samplesReady;
+    if (PARAMS.get('run') === '1') { await $('go').onclick(); document.body.dataset.done = '1'; }
+  })
   .catch(e => { console.error(e); MODEL.state = 'fail'; MODEL.err = e.message; showModel(); });
