@@ -166,7 +166,7 @@ function download(blob, name) {
 }
 
 applyLang();
-const samplesReady = fetch('samples/samples.json').then(r => r.json()).then(list => {
+const samplesReady = fetch('samples/samples.json?v=12', { cache: 'no-cache' }).then(r => r.json()).then(list => {
   SAMPLES = list; fillSamples();
   const want = PARAMS.get('sample'), t = list.find(s => s.code === want);
   if (t) $('sample').value = t.code;

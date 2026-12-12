@@ -32,6 +32,6 @@ The physical prototype runs the same steps on an NVIDIA Jetson Nano, with a CSI 
 | `excel.js` | Excel report (same layout and formulas as the Python report) |
 | `model/ricesight.onnx` | Trained YOLO11s-seg model E024 (dataset jean-v15; classes: Damaged area, Heat damaged, rice), weights stored in half precision, computed in full precision |
 | `coi-sw.js` | Service worker that enables multi-threading on GitHub Pages |
-| `samples/` | Example dishes S06, S09, S22 (test: never used in training), S01, S08 (validation), with hand-checked results |
+| `samples/` | Example dishes S22, S09, S06 (test) and S29, S01 (validation): none used in training, with hand-checked results |
 | `lib/` | ONNX Runtime Web, OpenCV.js, ExcelJS (see THIRD_PARTY_NOTICES.md) |
 
