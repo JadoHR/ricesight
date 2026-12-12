@@ -35,4 +35,3 @@ The physical prototype runs the same steps on an NVIDIA Jetson Nano, with a CSI 
 | `samples/` | Example dishes S06, S09, S22 (test: never used in training), S01, S08 (validation), with hand-checked results |
 | `lib/` | ONNX Runtime Web, OpenCV.js, ExcelJS (see THIRD_PARTY_NOTICES.md) |
 
-Team: Da-Yeh University · Supervisor: Prof. Yuh-Wen Chen

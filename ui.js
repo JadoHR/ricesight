@@ -24,7 +24,7 @@ const I18N = {
     total: '米粒總數', chalkRow: '白粉質面積比例', tabVs: 'AI 結果 vs 人工標註（相同判讀規則）', tabOne: '各類結果',
     noteTrain: '注意：此樣品曾用於調整模型，一致性會偏高。請用「測試」樣品做公平比較。', noteTest: '此樣品從未用於訓練——公平的測試。',
     errPick: '請先上傳背光照片，或選一個範例樣品。', errFew: '找到的米粒少於 5 粒。這是背光照片嗎？',
-    foot: '米粒慧眼 RiceSight · 大葉大學團隊 · AI：YOLO11-seg（Ultralytics）· 在瀏覽器執行：ONNX Runtime Web、OpenCV.js、ExcelJS',
+    foot: '米粒慧眼 RiceSight · AI：YOLO11-seg（Ultralytics）· 在瀏覽器執行：ONNX Runtime Web、OpenCV.js、ExcelJS',
     cls: { 'Heat-damaged': '熱損害粒', 'Damaged': '被害粒', 'Odd-shaped': '異型粒', 'Broken': '碎米', 'Chalky': '白粉質粒', 'Whole white rice': '完整白米' },
   },
   en: {
@@ -49,7 +49,7 @@ const I18N = {
     total: 'Total grains', chalkRow: 'Chalky area share', tabVs: 'AI result vs hand-checked labels (same grading rules)', tabOne: 'Result by class',
     noteTrain: 'Note: this dish was used while tuning the model, so agreement here is optimistic. Use a “test” dish for a fair comparison.', noteTest: 'This dish was never used in training — a fair test.',
     errPick: 'Upload a back-lit photo first, or choose a sample dish.', errFew: 'Fewer than 5 grains found. Is this a BACKLIT dish photo?',
-    foot: 'RiceSight · Da-Yeh University team · AI: YOLO11-seg (Ultralytics) · In-browser: ONNX Runtime Web, OpenCV.js, ExcelJS',
+    foot: 'RiceSight · AI: YOLO11-seg (Ultralytics) · In-browser: ONNX Runtime Web, OpenCV.js, ExcelJS',
     cls: {},
   },
 };
