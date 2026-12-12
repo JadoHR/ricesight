@@ -4,51 +4,51 @@
 const I18N = {
   zh: {
     title: '米粒慧眼 RiceSight · AI 白米逐粒判讀',
-    sub: '燈箱拍照 → AI（YOLO11-seg）找出每一粒米 → 透明規則分類 → 碾米廠格式 Excel（全部在你的瀏覽器中執行）',
-    modelT: 'AI 模型', mDown: p => `下載 AI 模型中… ${Math.round(p * 100)}%（約 21 MB，只需下載一次）`,
-    mInit: '啟動 AI 引擎中…', mReady: b => `AI 已就緒（${b}）。照片不會上傳，全部在你的電腦上計算。`,
+    sub: '拍一盤米，馬上得到品質報告',
+    modelT: 'AI 狀態', mDown: p => `準備中… ${Math.round(p * 100)}%（第一次使用需下載約 21 MB）`,
+    mInit: '準備中…', mReady: b => '✓ 已就緒，可以開始。照片不會上傳。', engine: b => `AI 引擎：${b}`, advT: '進階設定',
     mFail: e => `AI 無法啟動：${e}。請改用最新版 Chrome 或 Edge。`,
-    c1: '1. 選擇背光照片', sampleLbl: '專案樣品', or: '— 或 —', uploadLbl: '上傳背光照片（.jpg / .png）',
-    upload2Lbl: '上傳正面照片（選填，同一盤米）',
-    confLbl: 'AI 信心門檻：', analyse: '開始判讀',
+    c1: '選擇背光米粒樣品', sampleLbl: '範例樣品', or: '— 或試試範例樣品 —', uploadLbl: '① 背光照片（必填）',
+    upload2Lbl: '② 正面照片（選填，同一盤米）',
+    confLbl: 'AI 信心門檻：', analyse: '③ 開始判讀',
     sModel: '判讀中…AI 正在找出每一粒米（約 5–40 秒，依電腦速度）', sRules: '依規則分類中…',
-    orderT: '判定順序（每粒只歸一類）',
+    orderT: '判讀方式',
     order: '熱損害粒 → 被害粒 → 異型粒（細長：長寬比 &gt; 中位數＋3×MAD 且長度 ≥ 代表長度 1.10 倍；或整粒乳白＝糯米）→ 碎米（代表長度 ¼～¾）→ 白粉質粒（背光下 ≥ 50% 面積不透光）→ 完整白米。<br><br>標示圖上紅色像素＝白粉質區域（透光度 &lt; 0.70）。<br>比例以面積計算，與碾米廠 Excel 相同。',
-    howT: '使用方式',
-    how: '1. 等待 AI 模型載入完成（左上方）。<br>2. 選擇樣品（<span class="badge test">測試</span> ＝ 模型訓練時從未看過）或上傳一張<b>背光</b>照片（可同時上傳同一盤的正面照片）。<br>3. 按 <b>開始判讀</b>。專案樣品會同時顯示人工標註的結果供比較。<br><br>照片不會離開你的電腦。',
+    howT: '三個步驟',
+    how: '① 把一盤米放進燈箱，拍一張<b>背光</b>照片（燈從下面照）；也可以再拍一張<b>正面</b>照片。<br>② 上傳照片，按 <b>開始判讀</b>。<br>③ 看結果：各類米的比例、彩色標示圖，按一下任何一粒米可看判定原因，並可下載 Excel 報表。<br><br>沒有照片？在左邊選一個<b>範例樣品</b>試試看。',
     capFront: '正面照（顏色：供人工檢查與下一版模型使用）', capBack: '背面照（AI 判讀用）',
     capOver: 'AI 結果 — 顏色＝最終分類，數字＝Excel 中的米粒編號', dl: '下載 Excel 報表', dlimg: '下載標示圖',
-    none: '— 未選擇 —', split: { test: '測試', train: '訓練', valid: '驗證', unused: '未使用' },
+    none: '— 選擇範例樣品 —', split: { test: '測試', train: '訓練', valid: '驗證', unused: '未使用' },
     statN: '找到的米粒', statT: '判讀時間', statBad: '非完整米粒', statChalk: '白粉質面積（全部米粒）', statSample: '樣品',
     thClass: '分類', thAiN: 'AI 粒數', thAiP: 'AI 面積比例', thHN: '人工標註粒數', thHP: '人工面積比例',
     total: '米粒總數', chalkRow: '白粉質面積比例', tabVs: 'AI 結果 vs 人工標註（相同判讀規則）', tabOne: '各類結果',
     noteTrain: '注意：此樣品曾用於調整模型，一致性會偏高。請用「測試」樣品做公平比較。', noteTest: '此樣品從未用於訓練——公平的測試。',
-    errPick: '請先選擇樣品或上傳照片。', errFew: '找到的米粒少於 5 粒。這是背光照片嗎？',
+    errPick: '請先上傳背光照片，或選一個範例樣品。', errFew: '找到的米粒少於 5 粒。這是背光照片嗎？',
     foot: '米粒慧眼 RiceSight · 大葉大學團隊 · AI：YOLO11-seg（Ultralytics）· 在瀏覽器執行：ONNX Runtime Web、OpenCV.js、ExcelJS',
     cls: { 'Heat-damaged': '熱損害粒', 'Damaged': '被害粒', 'Odd-shaped': '異型粒', 'Broken': '碎米', 'Chalky': '白粉質粒', 'Whole white rice': '完整白米' },
   },
   en: {
     title: 'RiceSight · AI Rice Grain Inspection',
-    sub: 'Light-box photo → every grain outlined by AI (YOLO11-seg) → graded by transparent rules → mill-format Excel (all in your browser)',
-    modelT: 'AI model', mDown: p => `Downloading the AI model… ${Math.round(p * 100)}% (about 21 MB, only the first time)`,
-    mInit: 'Starting the AI engine…', mReady: b => `AI ready (${b}). Photos are not uploaded; everything is computed on your computer.`,
+    sub: 'Photograph a dish of rice — get the quality report',
+    modelT: 'AI status', mDown: p => `Getting ready… ${Math.round(p * 100)}% (about 21 MB, first time only)`,
+    mInit: 'Getting ready…', mReady: b => '✓ Ready. Your photos are not uploaded.', engine: b => `AI engine: ${b}`, advT: 'Advanced settings',
     mFail: e => `The AI could not start: ${e}. Please use a recent Chrome or Edge.`,
-    c1: '1. Choose a backlit dish photo', sampleLbl: 'Project sample', or: '— or —', uploadLbl: 'Upload a backlit photo (.jpg / .png)',
-    upload2Lbl: 'Upload the top-lit photo (optional, same dish)',
-    confLbl: 'AI confidence threshold:', analyse: 'Analyse',
+    c1: 'Select a Backlit Rice Sample', sampleLbl: 'Sample dish', or: '— or try a sample dish —', uploadLbl: '① Back-lit photo (required)',
+    upload2Lbl: '② Top-lit photo (optional, same dish)',
+    confLbl: 'AI confidence threshold:', analyse: '③ Analyse',
     sModel: 'Analysing… the AI is finding every grain (about 5–40 s, depending on the computer)', sRules: 'Applying the grading rules…',
-    orderT: 'Judging order (one class per grain)',
+    orderT: 'How grading works',
     order: 'Heat-damaged → Damaged → Odd-shaped (slender: aspect &gt; median + 3×MAD and length ≥ 1.10× typical; or fully milky = glutinous) → Broken (¼–¾ of typical length) → Chalky (≥ 50% of grain area opaque in backlight) → Whole.<br><br>Red pixels on the overlay = chalky area (transmittance &lt; 0.70).<br>Percentages are by area, like the mill’s Excel.',
-    howT: 'How to use',
-    how: '1. Wait until the AI model has loaded (top left).<br>2. Pick a sample (<span class="badge test">test</span> = the model never saw it in training) or upload a <b>backlit</b> photo (optionally also the top-lit photo of the same dish).<br>3. Press <b>Analyse</b>. For project samples, the result of the hand-checked labels is shown next to the AI result.<br><br>Your photo never leaves your computer.',
+    howT: 'Three steps',
+    how: '① Put a dish of rice in the light box and take a <b>back-lit</b> photo (light from below); you can also take a <b>top-lit</b> photo.<br>② Upload the photo and press <b>Analyse</b>.<br>③ See the result: the share of each rice class, a colour map (click any grain to see why), and a downloadable Excel report.<br><br>No photo? Choose a <b>sample dish</b> on the left to try it.',
     capFront: 'Front-lit photo (colour: for human check and the next model)', capBack: 'Back-lit photo (what the AI grades)',
     capOver: 'AI result — colour = final class, number = grain ID in the Excel', dl: 'Download Excel report', dlimg: 'Download overlay image',
-    none: '— none —', split: { test: 'test', train: 'train', valid: 'valid', unused: 'unused' },
+    none: '— choose a sample dish —', split: { test: 'test', train: 'train', valid: 'valid', unused: 'unused' },
     statN: 'grains found', statT: 'analysis time', statBad: 'grains not whole', statChalk: 'chalky area (all grains)', statSample: 'sample',
     thClass: 'Class', thAiN: 'AI grains', thAiP: 'AI % area', thHN: 'Human-label grains', thHP: 'Human % area',
     total: 'Total grains', chalkRow: 'Chalky area share', tabVs: 'AI result vs hand-checked labels (same grading rules)', tabOne: 'Result by class',
     noteTrain: 'Note: this dish was used while tuning the model, so agreement here is optimistic. Use a “test” dish for a fair comparison.', noteTest: 'This dish was never used in training — a fair test.',
-    errPick: 'Choose a sample or upload a photo first.', errFew: 'Fewer than 5 grains found. Is this a BACKLIT dish photo?',
+    errPick: 'Upload a back-lit photo first, or choose a sample dish.', errFew: 'Fewer than 5 grains found. Is this a BACKLIT dish photo?',
     foot: 'RiceSight · Da-Yeh University team · AI: YOLO11-seg (Ultralytics) · In-browser: ONNX Runtime Web, OpenCV.js, ExcelJS',
     cls: {},
   },
@@ -84,6 +84,8 @@ function showModel() {
     : m.state === 'ready' ? tr('mReady')(m.backend) : tr('mFail')(m.err);
   $('mbar').style.width = (m.state === 'ready' ? 100 : Math.round(m.p * 100)) + '%';
   $('go').disabled = m.state !== 'ready';
+  $('engine').textContent = m.state === 'ready' ? tr('engine')(m.backend) : '';
+  $('mbar').parentElement.style.display = m.state === 'ready' ? 'none' : 'block';
 }
 
 function fillSamples() {
@@ -166,7 +168,7 @@ function download(blob, name) {
 applyLang();
 const samplesReady = fetch('samples/samples.json').then(r => r.json()).then(list => {
   SAMPLES = list; fillSamples();
-  const want = PARAMS.get('sample'), t = list.find(s => s.code === want) || list.find(s => s.split === 'test');
+  const want = PARAMS.get('sample'), t = list.find(s => s.code === want);
   if (t) $('sample').value = t.code;
 });
 loadModel((state, p) => { MODEL.state = state; MODEL.p = p; showModel(); })

@@ -80,6 +80,17 @@
   .cbar { background:#21262d; border-radius:3px; height:14px; overflow:hidden; }
   .cbar i { display:block; height:100%; }
   .cv { text-align:right; color:var(--muted); white-space:nowrap; }
+  /* simple layout */
+  header .sub { font-size:14px; }
+  label.step { color:var(--text); font-size:14px; font-weight:600; margin-top:14px; }
+  button.big { padding:13px; font-size:17px; margin-top:16px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  details.adv { margin-top:14px; font-size:13px; color:var(--muted); }
+  details summary { cursor:pointer; color:var(--muted); }
+  details.more summary { color:var(--warn); font-weight:700; font-size:15px; }
+  details.more[open] summary { margin-bottom:10px; }
+  #intro .muted { font-size:16px; line-height:1.9; color:var(--text); }
+  #mstatus { font-size:14px; }
   footer { padding:10px 28px 24px; color:var(--muted); font-size:12px; }
 </style>
 </head>
@@ -98,23 +109,27 @@
     </div>
     <div class="card" style="margin-top:16px">
       <h2 data-t="c1"></h2>
-      <label for="sample" data-t="sampleLbl"></label>
-      <select id="sample"></select>
-      <div class="or" data-t="or"></div>
-      <label for="file" data-t="uploadLbl"></label>
+      <label for="file" class="step" data-t="uploadLbl"></label>
       <input type="file" id="file" accept="image/*">
-      <label for="file2" data-t="upload2Lbl"></label>
+      <label for="file2" class="step" data-t="upload2Lbl"></label>
       <input type="file" id="file2" accept="image/*">
-      <label for="conf"><span data-t="confLbl"></span> <b id="confv">0.25</b></label>
-      <input type="range" id="conf" min="0.05" max="0.8" step="0.05" value="0.25">
-      <button id="go" data-t="analyse" disabled></button>
+      <button id="go" class="big" data-t="analyse" disabled></button>
       <div class="spinner" id="spin"></div>
       <div class="err" id="err"></div>
+      <div class="or" data-t="or"></div>
+      <label for="sample" class="sr" data-t="sampleLbl"></label>
+      <select id="sample"></select>
+      <details class="adv">
+        <summary data-t="advT"></summary>
+        <label for="conf"><span data-t="confLbl"></span> <b id="confv">0.25</b></label>
+        <input type="range" id="conf" min="0.05" max="0.8" step="0.05" value="0.25">
+        <div class="muted" id="engine"></div>
+      </details>
     </div>
-    <div class="card" style="margin-top:16px">
-      <h2 data-t="orderT"></h2>
+    <details class="card more" style="margin-top:16px">
+      <summary data-t="orderT"></summary>
       <div class="muted" data-t="order" data-html="1"></div>
-    </div>
+    </details>
   </section>
 
   <section>
@@ -148,7 +163,7 @@
 <script src="lib/exceljs.min.js"></script>
 <script src="pipeline.js?v=8"></script>
 <script src="excel.js?v=6"></script>
-<script src="inspect.js?v=8"></script>
-<script src="ui.js?v=8"></script>
+<script src="inspect.js?v=9"></script>
+<script src="ui.js?v=9"></script>
 </body>
 </html>
