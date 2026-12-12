@@ -46,7 +46,7 @@ async function loadModel(onStatus) {
     const { done, value } = await reader.read();
     if (done) break;
     chunks.push(value); got += value.length;
-    onStatus && onStatus('download', got / total);
+    onStatus && onStatus('download', Math.min(got / total, 0.99));
   }
   const buf = new Uint8Array(got); let o = 0;
   for (const c of chunks) { buf.set(c, o); o += c.length; }
