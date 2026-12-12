@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>米粒慧眼 RiceSight</title>
+<meta name="theme-color" content="#2E6B3F">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="RiceSight — AI grain-by-grain white-rice quality inspection, running in your browser.">
 <script>
@@ -91,6 +92,31 @@
   details.more[open] summary { margin-bottom:10px; }
   #intro .muted { font-size:16px; line-height:1.9; color:var(--text); }
   #mstatus { font-size:14px; }
+  /* theme B: rice and field (light) - page colours only; grain colours unchanged */
+  :root { --bg:#FAF7F0; --panel:#FFFFFF; --line:#E5DFD0; --text:#1F2A24; --muted:#6F6656; --accent:#2E6B3F; --warn:#8A5F0F; --gold:#B8862B; --soft:#F3EEE2; }
+  body { font-size:16px; }
+  header { background:#FFFFFF; border-bottom:3px solid var(--gold); }
+  header h1 { color:var(--accent); }
+  .card h2 { color:var(--accent); }
+  .lang button { background:var(--soft); color:var(--text); }
+  .lang button.on { background:var(--accent); color:#FFFFFF; }
+  select, input[type=file] { background:#FCFAF5; color:var(--text); }
+  button { color:#FFFFFF; }
+  .viewbar button, main .btnrow button { background:var(--soft); color:var(--text); }
+  main .btnrow button.lit { background:#E8B84A; color:#1F2A24; }
+  .imgs img, .imgs canvas { background:var(--soft); }
+  th { background:#EAF2EA; color:#1F4D2C; }
+  table.info th { background:#F6F2E8; color:var(--muted); }
+  .err { color:#B42318; }
+  a.dl { background:var(--accent); }
+  #dlimg { background:#6F6656 !important; }
+  .bar, .cbar { background:#EEE8DA; }
+  .stat b { font-size:28px; color:var(--accent); }
+  details.more summary { color:var(--accent); }
+  .badge.train, .badge.valid { color:var(--warn); border-color:var(--warn); }
+  .tabwrap { grid-template-columns:1fr; }
+  #chart { max-width:640px; }
+  th { white-space:nowrap; }
   footer { padding:10px 28px 24px; color:var(--muted); font-size:12px; }
 </style>
 </head>
@@ -163,7 +189,7 @@
 <script src="lib/exceljs.min.js"></script>
 <script src="pipeline.js?v=8"></script>
 <script src="excel.js?v=6"></script>
-<script src="inspect.js?v=9"></script>
-<script src="ui.js?v=10"></script>
+<script src="inspect.js?v=11"></script>
+<script src="ui.js?v=11"></script>
 </body>
 </html>
