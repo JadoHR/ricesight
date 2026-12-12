@@ -119,6 +119,7 @@ $('go').onclick = async () => {
     freeResult(LAST);
     LAST = res;
     VIEW = { res, sample, name, backSrc: src, frontSrc };
+    resetInspect();
     show(VIEW);
   } catch (e) {
     console.error(e);
@@ -139,7 +140,7 @@ function show(v) {
   const frontSrc = s ? s.front : v.frontSrc;
   $('frontfig').style.display = frontSrc ? 'block' : 'none';
   if (frontSrc) $('front').src = frontSrc;
-  cv.imshow($('over'), d.vis);
+  renderInspect(v);
   let head = `<tr><th>${tr('thClass')}</th><th>${tr('thAiN')}</th><th>${tr('thAiP')}</th>` + (h ? `<th>${tr('thHN')}</th><th>${tr('thHP')}</th>` : '') + '</tr>';
   let body = d.classes.map((c, i) => `<tr><td><span class="sw" style="background:${c.color}"></span>${cn(c.cls)}</td><td>${c.n}</td><td>${c.pct.toFixed(2)}%</td>` +
     (h ? `<td>${h.classes[i].n}</td><td>${h.classes[i].pct.toFixed(2)}%</td>` : '') + '</tr>').join('');
@@ -152,7 +153,7 @@ function show(v) {
     const blob = await buildExcel(d, v.name.replace('RiceSight_', ''), LANG);
     download(blob, `${v.name}_${LANG === 'zh' ? '逐粒統計' : 'grain_statistics'}.xlsx`);
   };
-  $('dlimg').onclick = () => $('over').toBlob(b => download(b, `${v.name}_overlay.png`), 'image/png');
+  $('dlimg').onclick = () => exportOverlay(d).toBlob(b => download(b, `${v.name}_overlay.png`), 'image/png');
 }
 
 function download(blob, name) {

@@ -363,12 +363,7 @@ function overlay(rgba, rows, T) {
     const cnts = new cv.MatVector(), hier = new cv.Mat();
     cv.findContours(r.mask, cnts, hier, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_NONE, new cv.Point(x0, y0));
     cv.drawContours(vis, cnts, -1, new cv.Scalar(c[0], c[1], c[2], 255), 2);
-    cnts.delete(); hier.delete();
-    if (r.final !== 'Whole white rice') {
-      const p = new cv.Point(r.cx + 8, r.cy - 8);
-      cv.putText(vis, String(r.id), p, cv.FONT_HERSHEY_SIMPLEX, 0.5, new cv.Scalar(255, 255, 255, 255), 2);
-      cv.putText(vis, String(r.id), p, cv.FONT_HERSHEY_SIMPLEX, 0.5, new cv.Scalar(0, 0, 0, 255), 1);
-    }
+    cnts.delete(); hier.delete();             // grain numbers: drawn by inspect.js (no overlap, can be hidden)
   }
   return vis;
 }

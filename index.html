@@ -61,6 +61,25 @@
   .spinner { display:none; margin-top:10px; color:var(--muted); }
   .bar { height:6px; background:#21262d; border-radius:3px; overflow:hidden; margin-top:6px; }
   .bar i { display:block; height:100%; width:0; background:var(--accent); transition:width .2s; }
+  /* result tools (inspect.js) */
+  .viewbar { display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin:0 0 8px; color:var(--muted); font-size:13px; }
+  .viewbar label { display:inline-flex; gap:6px; align-items:center; margin:0; color:var(--text); }
+  .viewbar button { width:auto; margin:0; padding:4px 12px; font-size:13px; background:#21262d; color:var(--text); border:1px solid var(--line); font-weight:600; }
+  #overwrap { overflow:hidden; border-radius:8px; }
+  #overwrap.zoomed { overflow:auto; max-height:75vh; }
+  #over { cursor:pointer; }
+  .imgs #front { width:auto; max-width:100%; margin:0 auto; background:none; }
+  #grainInfo { margin-top:12px; display:none; }
+  table.info th { text-align:left; background:#1a2230; color:var(--muted); width:38%; }
+  table.info td { text-align:left; }
+  .why { margin-top:10px; line-height:1.6; }
+  .tabwrap { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:18px; align-items:start; }
+  @media (max-width:900px){ .tabwrap { grid-template-columns:1fr; } }
+  .charth { color:var(--muted); font-size:13px; margin-bottom:6px; }
+  .crow { display:grid; grid-template-columns:86px 1fr 118px; gap:8px; align-items:center; font-size:13px; margin:5px 0; }
+  .cbar { background:#21262d; border-radius:3px; height:14px; overflow:hidden; }
+  .cbar i { display:block; height:100%; }
+  .cv { text-align:right; color:var(--muted); white-space:nowrap; }
   footer { padding:10px 28px 24px; color:var(--muted); font-size:12px; }
 </style>
 </head>
@@ -105,14 +124,17 @@
     </div>
     <div id="results">
       <div class="stats" id="stats"></div>
+      <div class="viewbar"><label><input type="checkbox" id="showIds" checked> <span id="lblIds"></span></label>
+        <button id="zoomBtn" type="button"></button><span id="hint"></span></div>
       <div class="imgs">
         <figure id="frontfig" style="display:none;grid-column:1 / span 2"><img id="front" alt="front-lit photo" style="max-height:340px;object-fit:contain"><figcaption data-t="capFront"></figcaption></figure>
         <figure><img id="orig" alt="back-lit photo"><figcaption data-t="capBack"></figcaption></figure>
-        <figure><canvas id="over"></canvas><figcaption data-t="capOver"></figcaption></figure>
+        <figure><div id="overwrap"><canvas id="over"></canvas></div><figcaption data-t="capOver"></figcaption></figure>
       </div>
+      <div class="card" id="grainInfo"></div>
       <div class="card" style="margin-top:14px">
         <h2 id="tabtitle"></h2>
-        <table id="tab"></table>
+        <div class="tabwrap"><table id="tab"></table><div id="chart"></div></div>
         <div class="muted" id="note" style="margin-top:8px"></div>
         <a class="dl" id="dl" data-t="dl"></a><a class="dl" id="dlimg" data-t="dlimg" style="background:#30363d"></a>
       </div>
@@ -124,8 +146,9 @@
 <script src="lib/ort.min.js?v=6"></script>
 <script src="lib/opencv.js"></script>
 <script src="lib/exceljs.min.js"></script>
-<script src="pipeline.js?v=7"></script>
+<script src="pipeline.js?v=8"></script>
 <script src="excel.js?v=6"></script>
-<script src="ui.js?v=6"></script>
+<script src="inspect.js?v=8"></script>
+<script src="ui.js?v=8"></script>
 </body>
 </html>
