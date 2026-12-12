@@ -5,6 +5,19 @@
 <title>米粒慧眼 RiceSight</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="RiceSight — AI grain-by-grain white-rice quality inspection, running in your browser.">
+<script>
+// Multi-threading: register coi-sw.js once, then reload so the page runs "cross-origin isolated" (2-4x faster AI).
+(function () {
+  if (window.crossOriginIsolated || !window.isSecureContext || !('serviceWorker' in navigator)) return;
+  if (sessionStorage.getItem('coi_reloaded')) return;            // never loop: at most one reload per tab
+  navigator.serviceWorker.register('coi-sw.js').then(function (reg) {
+    function reload() { sessionStorage.setItem('coi_reloaded', '1'); location.reload(); }
+    if (reg.active && !navigator.serviceWorker.controller) reload();
+    else if (reg.installing) reg.installing.addEventListener('statechange', function (e) { if (e.target.state === 'activated') reload(); });
+    else if (reg.active) reload();
+  }).catch(function (e) { console.warn('multi-threading not available:', e); });
+})();
+</script>
 <style>
   :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#3fb950; --warn:#d29922; }
   * { box-sizing:border-box; }
@@ -71,6 +84,8 @@
       <div class="or" data-t="or"></div>
       <label for="file" data-t="uploadLbl"></label>
       <input type="file" id="file" accept="image/*">
+      <label for="file2" data-t="upload2Lbl"></label>
+      <input type="file" id="file2" accept="image/*">
       <label for="conf"><span data-t="confLbl"></span> <b id="confv">0.25</b></label>
       <input type="range" id="conf" min="0.05" max="0.8" step="0.05" value="0.25">
       <button id="go" data-t="analyse" disabled></button>
@@ -106,11 +121,11 @@
 </main>
 <footer data-t="foot" data-html="1"></footer>
 
-<script src="lib/ort.min.js?v=5"></script>
+<script src="lib/ort.min.js?v=6"></script>
 <script src="lib/opencv.js"></script>
 <script src="lib/exceljs.min.js"></script>
-<script src="pipeline.js?v=5"></script>
-<script src="excel.js?v=5"></script>
-<script src="ui.js?v=5"></script>
+<script src="pipeline.js?v=6"></script>
+<script src="excel.js?v=6"></script>
+<script src="ui.js?v=6"></script>
 </body>
 </html>

@@ -34,11 +34,12 @@ async function cvReady() {
 async function loadModel(onStatus) {
   await cvReady();
   ort.env.wasm.wasmPaths = new URL('lib/', location.href).href;
-  ort.env.wasm.numThreads = 1;               // GitHub Pages cannot enable multi-threading
+  // several CPU cores when the page is cross-origin isolated (coi-sw.js); otherwise one
+  ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)) : 1;
   const url = 'model/ricesight.onnx';
   onStatus && onStatus('download', 0);
-  const resp = await fetch(url + '?v=4');
-  const total = +resp.headers.get('content-length') || 41064086;
+  const resp = await fetch(url + '?v=e024');
+  const total = +resp.headers.get('content-length') || 20800000;
   const reader = resp.body.getReader();
   const chunks = []; let got = 0;
   for (;;) {
@@ -57,7 +58,7 @@ async function loadModel(onStatus) {
   } catch (e) {
     console.warn('WebGPU not used:', e);
     RS.session = await ort.InferenceSession.create(buf, { executionProviders: ['wasm'] });
-    RS.backend = 'WebAssembly (CPU)';
+    RS.backend = 'WebAssembly (CPU' + (ort.env.wasm.numThreads > 1 ? ' × ' + ort.env.wasm.numThreads + ' threads' : '') + ')';
   }
   return RS.backend;
 }

@@ -5,16 +5,17 @@ const I18N = {
   zh: {
     title: '米粒慧眼 RiceSight · AI 白米逐粒判讀',
     sub: '燈箱拍照 → AI（YOLO11-seg）找出每一粒米 → 透明規則分類 → 碾米廠格式 Excel（全部在你的瀏覽器中執行）',
-    modelT: 'AI 模型', mDown: p => `下載 AI 模型中… ${Math.round(p * 100)}%（約 41 MB，只需下載一次）`,
+    modelT: 'AI 模型', mDown: p => `下載 AI 模型中… ${Math.round(p * 100)}%（約 21 MB，只需下載一次）`,
     mInit: '啟動 AI 引擎中…', mReady: b => `AI 已就緒（${b}）。照片不會上傳，全部在你的電腦上計算。`,
     mFail: e => `AI 無法啟動：${e}。請改用最新版 Chrome 或 Edge。`,
     c1: '1. 選擇背光照片', sampleLbl: '專案樣品', or: '— 或 —', uploadLbl: '上傳背光照片（.jpg / .png）',
+    upload2Lbl: '上傳正面照片（選填，同一盤米）',
     confLbl: 'AI 信心門檻：', analyse: '開始判讀',
     sModel: '判讀中…AI 正在找出每一粒米（約 5–40 秒，依電腦速度）', sRules: '依規則分類中…',
     orderT: '判定順序（每粒只歸一類）',
     order: '熱損害粒 → 被害粒 → 異型粒（細長：長寬比 &gt; 中位數＋3×MAD 且長度 ≥ 代表長度 1.10 倍；或整粒乳白＝糯米）→ 碎米（代表長度 ¼～¾）→ 白粉質粒（背光下 ≥ 50% 面積不透光）→ 完整白米。<br><br>標示圖上紅色像素＝白粉質區域（透光度 &lt; 0.70）。<br>比例以面積計算，與碾米廠 Excel 相同。',
     howT: '使用方式',
-    how: '1. 等待 AI 模型載入完成（左上方）。<br>2. 選擇樣品（<span class="badge test">測試</span> ＝ 模型訓練時從未看過）或上傳一張<b>背光</b>照片。<br>3. 按 <b>開始判讀</b>。專案樣品會同時顯示人工標註的結果供比較。<br><br>照片不會離開你的電腦。',
+    how: '1. 等待 AI 模型載入完成（左上方）。<br>2. 選擇樣品（<span class="badge test">測試</span> ＝ 模型訓練時從未看過）或上傳一張<b>背光</b>照片（可同時上傳同一盤的正面照片）。<br>3. 按 <b>開始判讀</b>。專案樣品會同時顯示人工標註的結果供比較。<br><br>照片不會離開你的電腦。',
     capFront: '正面照（顏色：供人工檢查與下一版模型使用）', capBack: '背面照（AI 判讀用）',
     capOver: 'AI 結果 — 顏色＝最終分類，數字＝Excel 中的米粒編號', dl: '下載 Excel 報表', dlimg: '下載標示圖',
     none: '— 未選擇 —', split: { test: '測試', train: '訓練', valid: '驗證', unused: '未使用' },
@@ -29,16 +30,17 @@ const I18N = {
   en: {
     title: 'RiceSight · AI Rice Grain Inspection',
     sub: 'Light-box photo → every grain outlined by AI (YOLO11-seg) → graded by transparent rules → mill-format Excel (all in your browser)',
-    modelT: 'AI model', mDown: p => `Downloading the AI model… ${Math.round(p * 100)}% (about 41 MB, only the first time)`,
+    modelT: 'AI model', mDown: p => `Downloading the AI model… ${Math.round(p * 100)}% (about 21 MB, only the first time)`,
     mInit: 'Starting the AI engine…', mReady: b => `AI ready (${b}). Photos are not uploaded; everything is computed on your computer.`,
     mFail: e => `The AI could not start: ${e}. Please use a recent Chrome or Edge.`,
     c1: '1. Choose a backlit dish photo', sampleLbl: 'Project sample', or: '— or —', uploadLbl: 'Upload a backlit photo (.jpg / .png)',
+    upload2Lbl: 'Upload the top-lit photo (optional, same dish)',
     confLbl: 'AI confidence threshold:', analyse: 'Analyse',
     sModel: 'Analysing… the AI is finding every grain (about 5–40 s, depending on the computer)', sRules: 'Applying the grading rules…',
     orderT: 'Judging order (one class per grain)',
     order: 'Heat-damaged → Damaged → Odd-shaped (slender: aspect &gt; median + 3×MAD and length ≥ 1.10× typical; or fully milky = glutinous) → Broken (¼–¾ of typical length) → Chalky (≥ 50% of grain area opaque in backlight) → Whole.<br><br>Red pixels on the overlay = chalky area (transmittance &lt; 0.70).<br>Percentages are by area, like the mill’s Excel.',
     howT: 'How to use',
-    how: '1. Wait until the AI model has loaded (top left).<br>2. Pick a sample (<span class="badge test">test</span> = the model never saw it in training) or upload a <b>backlit</b> photo.<br>3. Press <b>Analyse</b>. For project samples, the result of the hand-checked labels is shown next to the AI result.<br><br>Your photo never leaves your computer.',
+    how: '1. Wait until the AI model has loaded (top left).<br>2. Pick a sample (<span class="badge test">test</span> = the model never saw it in training) or upload a <b>backlit</b> photo (optionally also the top-lit photo of the same dish).<br>3. Press <b>Analyse</b>. For project samples, the result of the hand-checked labels is shown next to the AI result.<br><br>Your photo never leaves your computer.',
     capFront: 'Front-lit photo (colour: for human check and the next model)', capBack: 'Back-lit photo (what the AI grades)',
     capOver: 'AI result — colour = final class, number = grain ID in the Excel', dl: 'Download Excel report', dlimg: 'Download overlay image',
     none: '— none —', split: { test: 'test', train: 'train', valid: 'valid', unused: 'unused' },
@@ -93,16 +95,18 @@ function fillSamples() {
 
 $('conf').oninput = () => $('confv').textContent = (+$('conf').value).toFixed(2);
 $('file').onchange = () => { if ($('file').files.length) $('sample').value = ''; };
-$('sample').onchange = () => { if ($('sample').value) $('file').value = ''; };
+$('file2').onchange = () => { if ($('file2').files.length) $('sample').value = ''; };
+$('sample').onchange = () => { if ($('sample').value) { $('file').value = ''; $('file2').value = ''; } };
 
 $('go').onclick = async () => {
   $('err').textContent = '';
   const conf = +$('conf').value;
-  let src, sample = null, name;
+  let src, sample = null, name, frontSrc = null;
   if ($('file').files.length) {
     const f = $('file').files[0];
     src = URL.createObjectURL(f);
     name = 'RiceSight_' + (f.name.replace(/\.[^.]+$/, '').replace(/[^A-Za-z0-9]+/g, '_').slice(0, 40) || 'upload');
+    if ($('file2').files.length) frontSrc = URL.createObjectURL($('file2').files[0]);
   } else if ($('sample').value) {
     sample = SAMPLES.find(s => s.code === $('sample').value);
     src = sample.back; name = 'RiceSight_' + sample.code;
@@ -114,7 +118,7 @@ $('go').onclick = async () => {
     const res = await analyseImage(img, conf, step => { $('spin').textContent = step === 'rules' ? tr('sRules') : tr('sModel'); });
     freeResult(LAST);
     LAST = res;
-    VIEW = { res, sample, name, backSrc: src };
+    VIEW = { res, sample, name, backSrc: src, frontSrc };
     show(VIEW);
   } catch (e) {
     console.error(e);
@@ -132,8 +136,9 @@ function show(v) {
   ].map(([b, x]) => `<div class="stat"><b>${b}</b><span>${x}</span></div>`).join('') +
   (s ? `<div class="stat"><b>${s.code}</b><span>${tr('statSample')} · <span class="badge ${s.split}">${tr('split')[s.split]}</span></span></div>` : '');
   $('orig').src = v.backSrc;
-  $('frontfig').style.display = s ? 'block' : 'none';
-  if (s) $('front').src = s.front;
+  const frontSrc = s ? s.front : v.frontSrc;
+  $('frontfig').style.display = frontSrc ? 'block' : 'none';
+  if (frontSrc) $('front').src = frontSrc;
   cv.imshow($('over'), d.vis);
   let head = `<tr><th>${tr('thClass')}</th><th>${tr('thAiN')}</th><th>${tr('thAiP')}</th>` + (h ? `<th>${tr('thHN')}</th><th>${tr('thHP')}</th>` : '') + '</tr>';
   let body = d.classes.map((c, i) => `<tr><td><span class="sw" style="background:${c.color}"></span>${cn(c.cls)}</td><td>${c.n}</td><td>${c.pct.toFixed(2)}%</td>` +
