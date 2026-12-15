@@ -122,12 +122,27 @@ $('go').onclick = async () => {
     LAST = res;
     VIEW = { res, sample, name, backSrc: src, frontSrc };
     resetInspect();
-    show(VIEW);
+    show(VIEW); scrollToResult();
   } catch (e) {
     console.error(e);
     $('err').textContent = e.message === 'few' ? tr('errFew') : e.message;
   } finally { $('go').disabled = MODEL.state !== 'ready'; $('spin').style.display = 'none'; }
 };
+
+/* Results card: photos first, then the numbers together with the table and chart */
+(function () {
+  const st = document.createElement('style');
+  st.textContent = '#tabtitle + .stats{margin:0 0 16px} #tabtitle + .stats .stat{flex:1 1 120px;background:#F6F2E8}' +
+    '@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}} @media(max-width:600px){main{padding:16px 12px} #tab{font-size:12px} #tab th{white-space:normal} #tab th,#tab td{padding:6px 5px}}';
+  document.head.appendChild(st);
+  $('tabtitle').after($('stats'));
+})();
+async function scrollToResult() {          // after an analysis: bring the AI picture into view once the photos have loaded
+  await Promise.race([
+    Promise.all(['front', 'orig'].map(id => $(id).src ? $(id).decode().catch(() => {}) : 0)),
+    new Promise(r => setTimeout(r, 1500))]);
+  $('overwrap').scrollIntoView({ behavior: document.hidden ? 'auto' : 'smooth', block: 'start' });
+}
 
 function show(v) {
   const d = v.res, s = v.sample, h = s ? s.human : null;
