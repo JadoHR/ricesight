@@ -135,7 +135,7 @@ function show(v) {
   $('intro').style.display = 'none'; $('results').style.display = 'block';
   const bad = d.classes.filter(c => c.cls !== 'Whole white rice').reduce((a, c) => a + c.n, 0);
   $('stats').innerHTML = [
-    [d.n, tr('statN')], [d.seconds + ' s', tr('statT')], [bad, tr('statBad')], [d.chalk + '%', tr('statChalk')]
+    [d.n, tr('statN')], [d.seconds + ' s', tr('statT')], [bad, tr('statBad')]
   ].map(([b, x]) => `<div class="stat"><b>${b}</b><span>${x}</span></div>`).join('') +
   (s ? `<div class="stat"><b>${s.code}</b><span>${tr('statSample')} · <span class="badge ${s.split}">${tr('split')[s.split]}</span></span></div>` : '');
   $('orig').src = v.backSrc;
@@ -147,7 +147,6 @@ function show(v) {
   let body = d.classes.map((c, i) => `<tr><td><span class="sw" style="background:${c.color}"></span>${cn(c.cls)}</td><td>${c.n}</td><td>${c.pct.toFixed(2)}%</td>` +
     (h ? `<td>${h.classes[i].n}</td><td>${h.classes[i].pct.toFixed(2)}%</td>` : '') + '</tr>').join('');
   body += `<tr><td><b>${tr('total')}</b></td><td><b>${d.n}</b></td><td></td>` + (h ? `<td><b>${h.n}</b></td><td></td>` : '') + '</tr>';
-  body += `<tr><td>${tr('chalkRow')}</td><td></td><td>${d.chalk.toFixed(2)}%</td>` + (h ? `<td></td><td>${h.chalk.toFixed(2)}%</td>` : '') + '</tr>';
   $('tab').innerHTML = head + body;
   $('tabtitle').textContent = h ? tr('tabVs') : tr('tabOne');
   $('note').textContent = s ? (s.split === 'test' ? tr('noteTest') : tr('noteTrain')) : '';
